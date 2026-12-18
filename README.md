@@ -6,7 +6,203 @@ Public access repository to Pistoia Alliance Ontologies
 <!-- migrate-releases:release-notes:begin -->
 
 ## Release notes
+
 Note: IDMP-O releases are made available in stages. Funding members receive each release immediately. All Pistoia Alliance members receive access six months later, and the release becomes publicly available in this GitHub repository one year after its initial release. Pistoia Alliance members can request access by emailing idmpo@PistoiaAlliance.org.
+
+<details>
+<summary>IDMP Ontology Release 1.9.0 (master_v1.9.0) - 2027-01-08</summary>
+
+### IDMP Ontology Release 1.9.0
+
+The 1.9.0 release of IDMP-O (Identification of Medicinal Products Ontology) includes the development work of the fourth quarter of 2026.
+
+The main focus of the release is the quality of the ontology text and its alignment with the Pistoia Alliance Ontology Design Principles: definitions in a common form, fixed typos and names, IRIs without typos, and a deprecation process with a dedicated folder for deprecated terms. The Full artifact is now strictly OWL 2 DL.
+
+The second focus is new content and its documentation: industry product concepts such as product family, the Package PMS ID, the authorized pharmaceutical form of the EMA Product Management Service, the alignment of the batch examples with the Pharmaceutical CMC Process Ontology of the Pistoia Alliance, and revised documentation of the modelling patterns with complete examples.
+
+The release provides four single file artifacts, Core, Full, Examples and the new SKOS artifact, and a change report against the previous release.
+
+### Content modifications
+
+- Added four industry product concepts in the new module EXT/IndustryProductConcepts.ttl: product family, global medicinal product, drug substance and drug product. [[Issue IDMPO-17]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-17)
+- Added the Package PMS ID and the PMS registrar, and examples of the PMS ID and the Package PMS ID. [[Issue IDMPO-84]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-84) [[Issue IDMPO-85]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-85)
+- The examples use Package PMS ID values in the ten digit format of the EMA. [[Issue IDMPO-84]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-84)
+- Added the authorized pharmaceutical form of the EMA Product Management Service. [[Issue IDMPO-128]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-128)
+- Added the quantity operator of the EMA PMS, an optional qualifier of a quantity value. [[Issue IDMPO-130]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-130)
+- Physical substance is a subclass of material, and substance name a subclass of contextual name. [[Issue IDMPO-126]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-126)
+- Placed the LCC country classes below the OMG Commons location classes of the same meaning in the alignment module MAP/IDMPO-OMG-Alignment.ttl. [[Issue IDMPO-93]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-93)
+- Replaced the routes of administration in the examples by SPOR terms. [[Issue IDMPO-86]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-86)
+- Loaded the examples that no loader imported (orphan examples) in the development graph. [[Issue IDMPO-95]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-95)
+- Aligned the CMC content with the Pharmaceutical CMC Process Ontology (CMCP-O) 1.1.1 and the Industrial Ontologies Foundry (IOF) release 202603. [[Issue IDMPO-88]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-88)
+
+### Definitions, names and IRIs
+
+- Fixed typos and the form of definitions, labels and notes, following the definition form of the design principles. [[Issue IDMPO-90]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-90)
+- Resolved the definition texts that several terms shared. Each term has its own definition. [[Issue IDMPO-91]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-91)
+- Renamed the IRIs with typos and inconsistent names. The former IRIs stay as deprecated terms that point to the new ones. Revised the definitions of ITIS, the Swiss Federal Office of Public Health and the USDA PLANTS entries. [[Issue IDMPO-121]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-121) [[Issue IDMPO-122]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-122)
+- Moved the deprecated terms into the folder obsolete: about 190 deprecated terms in 30 obsolete modules, one per source module, in the same folder structure. Core and the source modules hold no deprecated term. [[Issue IDMPO-99]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-99)
+- Added the funding sponsors to the headers of the release artifacts. [[Issue IDMPO-117]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-117)
+
+### Documentation
+
+- Revised and extended the documentation of the modelling patterns in docs/patterns: 18 pattern pages with diagrams in a common style drawn from the release. New pages document the PMS identifiers, the industry product concepts and the authorized pharmaceutical form. [[Issue IDMPO-93]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-93)
+
+### Validation and test additions
+
+- Added a profile check: the Full artifact is OWL 2 DL. [[Issue IDMPO-98]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-98)
+- Added SHACL shapes for property definitions, the definition form, the Pistoia sponsor and the SPOR routes of administration. [[Issue IDMPO-90]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-90) [[Issue IDMPO-117]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-117) [[Issue IDMPO-86]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-86)
+- Added hygiene queries for missing spaces in texts, for the extension tag and for deprecated terms in Core and the source modules. [[Issue IDMPO-90]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-90) [[Issue IDMPO-17]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-17) [[Issue IDMPO-99]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-99)
+- The spell check reads untagged literals. [[Issue IDMPO-90]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-90)
+- Added a catalog check to the pipeline. The build generates the catalog of EXMP. [[Issue IDMPO-95]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-95)
+- Added a URL check of the external URLs that the ontology references. [[Issue IDMPO-121]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-121)
+- The build reports IDMP-O IRIs with a version segment and modules without maturity level. [[Issue IDMPO-131]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-131) [[Issue IDMPO-132]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-132)
+
+### New release artifacts
+
+- IdentificationOfMedicinalProducts-SKOS.ttl: a SKOS view of Core. Concepts keep the IRIs of the ontology terms. [[Issue IDMPO-22]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-22)
+- The LoadIDMP files are no longer generated. [[Issue IDMPO-111]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-111)
+
+### Technical modifications
+
+- The planned release date is 2027-01-08. The version IRIs of all modules carry it. [[Issue IDMPO-100]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-100)
+- The release guide describes the release cycle, the release candidate and the review. [[Issue IDMPO-100]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-100)
+- The external modules of IOF 202603 and CMCP-O 1.1.1 are vendored in IOF/ and CMC/ with their MIREOT extracts. [[Issue IDMPO-88]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-88)
+- The FIBO module of the UK jurisdictions has a MIREOT extract, because an example names the UK jurisdiction. [[Issue IDMPO-88]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-88)
+- The modules of the release bundle have the same IRIs as the sources. [[Issue IDMPO-131]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-131)
+- Every IDMP-O header of the release bundle names the sponsors and carries the version IRI. [[Issue IDMPO-132]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-132)
+
+Every term of the 1.8.0 release artifacts is still present. The retention check against 1.8.0 passes. [[Issue IDMPO-121]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-121)
+
+### Delivered Change Requests
+
+Complete list of the tickets delivered in this release
+
+- [[Issue IDMPO-17]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-17) Add essential non-ISO concepts such as product family by @hk-accurids
+- [[Issue IDMPO-22]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-22) Provide a SKOS artifact by @hk-accurids
+- [[Issue IDMPO-84]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-84) Add the Package PMS ID by @hk-accurids
+- [[Issue IDMPO-85]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-85) Use the PMS ID in the examples by @hk-accurids
+- [[Issue IDMPO-86]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-86) Use SPOR routes of administration in the examples by @hk-accurids
+- [[Issue IDMPO-88]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-88) Align with the IOF release 202602 by @hk-accurids
+- [[Issue IDMPO-90]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-90) Improve definitions to align with the design principles by @hk-accurids
+- [[Issue IDMPO-91]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-91) Resolve shared definitions by @hk-accurids
+- [[Issue IDMPO-93]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-93) Improve the documentation of the modelling patterns by @hk-accurids
+- [[Issue IDMPO-95]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-95) Include the orphan examples by @hk-accurids
+- [[Issue IDMPO-98]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-98) Make the Full artifact strictly OWL 2 DL by @hk-accurids
+- [[Issue IDMPO-99]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-99) Introduce a deprecation process with a dedicated folder for deprecated terms by @hk-accurids
+- [[Issue IDMPO-111]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-111) Remove the LoadIDMP files by @hk-accurids
+- [[Issue IDMPO-117]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-117) Add the sponsor metadata by @hk-accurids
+- [[Issue IDMPO-121]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-121) Fix typos and inconsistent naming in IDMP-O IRIs by @hk-accurids
+- [[Issue IDMPO-122]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-122) Improve the definitions of ITIS and the Swiss Federal Office of Public Health by @hk-accurids
+- [[Issue IDMPO-126]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-126) Align physical substance and substance name by @hk-accurids
+- [[Issue IDMPO-128]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-128) Add the authorised pharmaceutical form by @hk-accurids
+- [[Issue IDMPO-130]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-130) Add the quantity operator by @hk-accurids
+- [[Issue IDMPO-131]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-131) Improve IRIs with versions by @hk-accurids
+- [[Issue IDMPO-132]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-132) Add sponsor to all ontology headers by @hk-accurids
+
+### List of changed terms
+
+The change report change-report-1.8.0-vs-1.9.0.xlsx in the release bundle lists every changed term with its triples, merge requests and tickets. In summary, against 1.8.0:
+
+| Content | in 1.8.0 | in 1.9.0 | added | modified | deleted |
+|---|---:|---:|---:|---:|---:|
+| IDMP-O modules | 78 | 129 | 56 | 73 | 5 |
+| extracted external modules | 32 | 35 | 6 | 29 | 3 |
+| class | 548 | 537 | 9 | 222 | 20 |
+| object property | 256 | 258 | 3 | 95 | 1 |
+| datatype property | 98 | 98 | 0 | 47 | 0 |
+| annotation property | 7 | 7 | 0 | 4 | 0 |
+| individual | 1630 | 2031 | 401 | 639 | 0 |
+| external term used by IDMP-O | 375 | 378 | 40 | 34 | 37 |
+
+Most of the added individuals belong to the new and the complete examples. Most of the modified terms have a revised definition. The deleted classes and the deleted object property are the removed CMC terms. The changed external terms are mostly the IOF terms with their new IRIs.
+
+### Removed CMC terms
+
+We removed terms of the former IDMP-O module CMC/PharmaceuticalProcess.ttl, namespace https://spec.pistoiaalliance.org/cmc/ontology/PharmaceuticalProcess. [[Issue IDMPO-88]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-88)
+
+### Known issues
+
+In some classes, an inherited restriction and an own restriction on the same property point to classes that are unrelated. Therefore, an instance needs one value of each of these unrelated classes. We will decide case by case in the next release how to improve this, for example whether a subclass axiom can relate the two classes. [[Issue IDMPO-127]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-127)
+
+The batch examples conform to CMCP-O 1.1.1 and IOF 202603, but they do not contain every mandatory statement. [[Issue IDMPO-88]](https://pistoiaalliance-jira.atlassian.net/browse/IDMPO-88)
+
+<div style="font-size: 7pt">
+
+### Known unresolved URLs
+
+The following external URLs referenced by the ontology did not resolve when we checked the release. They are kept as they are, because they document where a text or a term comes from.
+
+| URL | Category | Result | Used in |
+|---|---|---|---|
+| http://purl.bioontology.org/ontology/MESH/D000073893 | blocked | HTTP 403, the server refused the automated request | ISO/ISO11238-Substances.ttl |
+| http://purl.bioontology.org/ontology/MESH/D004952 | blocked | HTTP 403, the server refused the automated request | ISO/ISO11238-Substances.ttl |
+| http://www.catalogueoflife.org/col/ | blocked | HTTP 403, the server refused the automated request | ISO/ISO11238-Substances.ttl |
+| https://ec.europa.eu/food/safety/food-improvement-agents/additives/database_en | blocked | HTTP 429, the server refused the automated request | ISO/JurisdictionSpecificAgencies/EuropeanRegistrationAuthorities.ttl |
+| https://ec.europa.eu/health/scientific-committees/scientific-committee-consumer-safety-sccs_en | blocked | HTTP 429, the server refused the automated request | ISO/JurisdictionSpecificAgencies/EuropeanRegistrationAuthorities.ttl, ISO/JurisdictionSpecificAgencies/EuropeanRegulatoryAgencies.ttl |
+| https://echa.europa.eu/ | blocked | HTTP 403, the server refused the automated request | ISO/JurisdictionSpecificAgencies/EuropeanRegulatoryAgencies.ttl |
+| https://echa.europa.eu/information-on-chemicals/ec-inventory | blocked | HTTP 403, the server refused the automated request | ISO/JurisdictionSpecificAgencies/EuropeanRegistrationAuthorities.ttl |
+| https://go.drugbank.com/ | blocked | HTTP 403, the server refused the automated request | ISO/JurisdictionSpecificAgencies/NorthAmericanRegistrationAuthorities.ttl |
+| https://go.drugbank.com/salts/DBSALT002332 | blocked | HTTP 403, the server refused the automated request | EXMP/TerlipressinExample.ttl |
+| https://go.drugbank.com/salts/DBSALT002978 | blocked | HTTP 403, the server refused the automated request | EXMP/AmlodipineExample.ttl |
+| https://ichgcp.net/1-glossary | blocked | HTTP 403, the server refused the automated request | ISO/ISO11615-MedicinalProducts.ttl |
+| https://spor.ema.europa.eu/v1/lists/100000000004 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/100000000004/terms/100000000012 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/100000000004/terms/100000000013 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/100000000004/terms/100000000014 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/100000000008 | blocked | HTTP 401, the server refused the automated request | ISO/ISO11615-MedicinalProducts.ttl, VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/100000000008/terms/100000000049 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/100000000008/terms/100000000050 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/100000000008/terms/100000000051 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/100000000008/terms/100000000052 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/100000000008/terms/100000000053 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/100000000008/terms/100000000054 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/100000000008/terms/100000000055 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/100000000008/terms/100000000056 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/100000000008/terms/100000165006 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/100000000008/terms/200000024024 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/200000000004 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/200000000006 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/200000000007 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/200000000007/terms/100000074039 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/200000000008 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/200000000008/terms/100000173981 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/200000004983 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/200000004983/terms/200000004984 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/200000004983/terms/200000004985 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/200000004983/terms/200000004986 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/200000005003 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/200000005003/terms/200000005004 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/200000005003/terms/200000005005 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/200000005003/terms/200000005006 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://spor.ema.europa.eu/v1/lists/200000005003/terms/200000005007 | blocked | HTTP 401, the server refused the automated request | VOCAB/JurisdictionSpecificVocabularies/SubstancesProductsOrganisationsReferentials.ttl |
+| https://www.drugbank.com/ | blocked | HTTP 403, the server refused the automated request | ISO/JurisdictionSpecificAgencies/NorthAmericanRegistrationAuthorities.ttl |
+| https://www.drugbank.com/about | blocked | HTTP 403, the server refused the automated request | ISO/JurisdictionSpecificAgencies/NorthAmericanRegistrationAuthorities.ttl |
+| https://www.edqm.eu/en/ | blocked | HTTP 403, the server refused the automated request | ISO/JurisdictionSpecificAgencies/EuropeanRegulatoryAgencies.ttl |
+| https://www.edqm.eu/en/knowledge-database | blocked | HTTP 403, the server refused the automated request | ISO/JurisdictionSpecificAgencies/EuropeanRegistrationAuthorities.ttl |
+| https://www.ema.europa.eu/en/glossary/european-public-assessment-report | blocked | HTTP 429, the server refused the automated request | ISO/JurisdictionSpecificAgencies/EuropeanRegistrationAuthorities.ttl |
+| https://www.ema.europa.eu/en/glossary/indication | blocked | HTTP 429, the server refused the automated request | ISO/ISO11615-MedicinalProducts.ttl |
+| https://www.ema.europa.eu/en/glossary/summary-product-characteristics | blocked | HTTP 429, the server refused the automated request | ISO/JurisdictionSpecificAgencies/EuropeanRegistrationAuthorities.ttl |
+| https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/data-medicines-iso-idmp-standards-post-authorisation/reporting-requirements-marketing-authorisation-holders/guidance-documents-related-data-submission-authorised-medicines | blocked | HTTP 429, the server refused the automated request | ISO/JurisdictionSpecificAgencies/EuropeanRegistrationAuthorities.ttl |
+| https://www.hhs.gov | blocked | HTTP 403, the server refused the automated request | ISO/JurisdictionSpecificAgencies/NorthAmericanRegistrationAuthorities.ttl |
+| https://www.iso.org/obp/ui/#iso:std:iso:18629:-11:ed-1:v1:en | blocked | HTTP 403, the server refused the automated request | ISO/ISO11615-MedicinalProducts.ttl |
+| https://www.iso.org/standard/35646.html | blocked | HTTP 403, the server refused the automated request | VOCAB/ISOVocabularies/ISO21090-CodeSystems.ttl |
+| https://www.iso.org/standard/68041.html | blocked | HTTP 403, the server refused the automated request | VOCAB/ISOVocabularies/ISO11615-CodeSystems.ttl |
+| https://www.iso.org/standard/71965.html | blocked | HTTP 403, the server refused the automated request | VOCAB/ISOVocabularies/ISO11238-CodeSystems.ttl |
+| https://www.usda.gov/ | blocked | HTTP 403, the server refused the automated request | ISO/JurisdictionSpecificAgencies/NorthAmericanRegulatoryAgencies.ttl |
+| https://www.uspnf.com/notices/archived-call-candidates-usp-medicines-compendium-biologics-expert-committee#:~:text=The%20USP%20MC%20was%20launched,legally%20marketed%20in%20any%20country | blocked | HTTP 403, the server refused the automated request | ISO/JurisdictionSpecificAgencies/NorthAmericanRegistrationAuthorities.ttl |
+| http://www.who.int/medicines/publications/druginformation/issues/RL_66.pdf | broken | HTTP 404 | ISO/ISO11238-Substances.ttl |
+| https://www.bag.admin.ch/bag/en/home/das-bag/kontakt-standort.html | broken | HTTP 404 | VOCAB/JurisdictionSpecificVocabularies/SwissIngredientRoles.ttl |
+| https://www.ich.org/page/mission | broken | HTTP 404 | VOCAB/ReferenceOrganizations.ttl |
+| https://www.omg.org/spec/Commons/Collections/comprises | broken | HTTP 404 | ISO/ISO11615-MedicinalProducts.ttl |
+| https://www.omg.org/spec/Commons/Collections/isIncludedIn | broken | HTTP 404 | ISO/ISO11615-MedicinalProducts.ttl |
+| https://www.omg.org/spec/Commons/QuantitiesAndUnits/hasDenominator | broken | HTTP 404 | ISO/ISO11240-UnitsOfMeasurement.ttl |
+| https://www.omg.org/spec/Commons/QuantitiesAndUnits/hasNumerator | broken | HTTP 404 | ISO/ISO11240-UnitsOfMeasurement.ttl |
+| https://www.swissmedic.ch/swissmedic/en/home/about-us/nationale-zusammenarbeit/bag.html | broken | HTTP 404 | ISO/JurisdictionSpecificAgencies/EuropeanRegulatoryAgencies.ttl |
+| https://www.ispch.gob.cl/anamed/ | unreachable | no response: timed out | ISO/JurisdictionSpecificAgencies/SouthAmericanRegulatoryAgencies.ttl |
+
+</div>
+
+</details>
 
 <details>
 <summary>IDMP Ontology Release 1.8.0 (master_v1.8.0) - 2026-10-10</summary>
